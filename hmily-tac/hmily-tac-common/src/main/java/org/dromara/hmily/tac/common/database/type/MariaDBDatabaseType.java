@@ -18,6 +18,7 @@ package org.dromara.hmily.tac.common.database.type;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Locale;
 import org.dromara.hmily.spi.HmilySPI;
 import org.dromara.hmily.tac.common.constants.DatabaseConstant;
 import org.dromara.hmily.tac.common.database.metadata.MariaDBDataSourceMetaData;
@@ -35,7 +36,7 @@ public final class MariaDBDatabaseType implements DatabaseType {
     
     @Override
     public Collection<String> getJdbcUrlPrefixes() {
-        return Collections.singleton(String.format("jdbc:%s:", getName().toLowerCase()));
+        return Collections.singleton(String.format("jdbc:%s:", getName().toLowerCase(Locale.ROOT)));
     }
     
     @Override
